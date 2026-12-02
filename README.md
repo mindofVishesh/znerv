@@ -443,3 +443,36 @@ The total contribution of 106 hours exceeds the minimum requirement of 45 hours.
 ### 10.5 Other team members' effort evidence
 
 - **ADD TEAM MEMBER CONTENT — Aarohi Shah:** individual notebook, total hours and links to supporting evidence of at least 45 hours.
+
+### 10.6 Fall Advisor Evaluation
+
+**Advisor:** Aaron Burdette
+
+As part of the Fall 2026 senior design evaluation, the project
+advisor assessed ZNERV across four categories covering design
+quality, presentation, technical complexity, and innovation.
+
+| Evaluation Category | Advisor Rating |
+|---|---|
+| Fall Design Report Content | Very Good |
+| Design Report Presentation | Exemplary |
+| Project Complexity | Very Good |
+| Creativity and Innovation | Exemplary |
+
+#### Advisor Comments
+
+The advisor expressed appreciation for Vishesh and Aarohi's
+contributions, insights, and support throughout the project.
+He also expressed enthusiasm about the project's progress
+and its continued development during the next semester.
+
+#### Evaluation Summary
+
+ZNERV received Exemplary ratings in presentation and creativity
+and innovation, and Very Good ratings in design report content
+and project complexity. The evaluation recognizes the team's
+technical contributions, computing and engineering practices,
+creative design approach, and presentation of project objectives.
+
+**Signed Advisor Evaluation:**
+[CS5001 Fall Advisor Feedback Rubric](Submission/CS5001%20Fall%20Advisor%20Judging%20Rubric-signed.pdf)
