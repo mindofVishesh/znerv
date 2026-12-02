@@ -418,7 +418,7 @@ The 30-minute in-person review included Aaron Burdette, Vishesh, Aarohi and Aksh
 
 ### 10.4 Evidence of individual effort — Vishesh Parwani
 
-**Individual engineering notebook:** [parwani_notebook.md](Submission/Notebooks/parwanvh_notebook.pdf). The notebook records 14 weekly entries, work, decisions, blockers and supporting artifacts. The evidence index below connects that record to the repository.
+**Individual engineering notebook:** [parwani_notebook.md](Submission/Notebook/parwanvh_notebook.pdf). The notebook records 14 weekly entries, work, decisions, blockers and supporting artifacts. The evidence index below connects that record to the repository.
 
 | Period / weeks | Individual contribution | Supporting evidence |
 |---|---|---|
@@ -437,7 +437,7 @@ Historical software test evidence includes Phase 2 (11 passing tests), Phase 3 (
 
 - **Total hours contributed:** 106 hours
 - **Minimum required effort:** 45 hours
-- **Engineering Notebook:** [Vishesh Parwani — Weekly Engineering Notebook](Submission/Notebooks/parwanvh_notebook.pdf)
+- **Engineering Notebook:** [Vishesh Parwani — Weekly Engineering Notebook](Submission/Notebook/parwanvh_notebook.pdf)
 
 The engineering notebook documents 14 weeks of individual contributions, including system architecture, frontend development, backend development, device communication, integration testing, technical documentation, and team coordination. It provides a weekly breakdown of hours, completed tasks, engineering decisions, challenges, and supporting project artifacts.
 
@@ -445,7 +445,7 @@ The total contribution of 106 hours exceeds the minimum requirement of 45 hours.
 
 ### 10.5 Evidence of individual effort — Aarohi Shah
 
-**Individual engineering notebook:** [shah3ao_notebook.md](Submission/Notebooks/shah3ao_notebook.md). The notebook records 14 weekly entries, work, decisions, blockers and supporting artifacts. The evidence index below connects that record to the repository.
+**Individual engineering notebook:** [shah3ao_notebook.md](Submission/Notebook/shah3ao_notebook.md). The notebook records 14 weekly entries, work, decisions, blockers and supporting artifacts. The evidence index below connects that record to the repository.
 
 | Period / weeks | Individual contribution | Supporting evidence |
 |---|---|---|
@@ -464,7 +464,7 @@ Hardware testing identified significant offset and voltage fluctuations in the E
 
 - **Total hours contributed:** 105 hours
 - **Minimum required effort:** 45 hours
-- **Engineering Notebook:** [Aarohi Shah — Weekly Engineering Notebook](Submission/Notebooks/shah3ao_notebook.md)
+- **Engineering Notebook:** [Aarohi Shah — Weekly Engineering Notebook](Submission/Notebook/shah3ao_notebook.md)
 
 The engineering notebook documents 14 weeks of individual contributions, including ESP32 firmware development, internal and external DAC integration, low-pass filter construction, oscilloscope and circuit testing, stimulation current control, BLE communication, hardware-software integration, technical documentation, and team collaboration. It provides a weekly breakdown of hours, completed tasks, engineering decisions, challenges, and supporting project artifacts.
 
