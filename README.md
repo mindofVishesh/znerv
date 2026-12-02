@@ -335,9 +335,10 @@ Beyond embedded programming, I contributed to the backend and hardware-software 
 <a id="section-9"></a>
 ## 9. Budget
 
-The approved planning allocation documented in the constraints essay is $750, primarily for hardware. This allocation is not actual spending.
+The approved planning allocation is $750, primarily for hardware. Two DigiKey order records document components, shipping, estimated tariffs, and sales tax totaling $87.82, leaving a provisional unallocated balance of $662.18.
 
-**ADD CONTENT / LINK — Final budget:** insert the actual itemized expenditures, amounts paid, purchase sources, donated items with estimated values and donation sources, and remaining balance. If there were no actual expenses or donations, state that explicitly only after the team confirms it. Link the completed budget document or spreadsheet here.
+Budget file: [Budget Document](Submission/ZNERV_Final_Budget.md)
+
 
 <a id="section-10"></a>
 ## 10. Appendix
@@ -442,9 +443,32 @@ The engineering notebook documents 14 weeks of individual contributions, includi
 
 The total contribution of 106 hours exceeds the minimum requirement of 45 hours.
 
-### 10.5 Other team members' effort evidence
+### 10.5 Evidence of individual effort — Aarohi Shah
 
-- **ADD TEAM MEMBER CONTENT — Aarohi Shah:** individual notebook, total hours and links to supporting evidence of at least 45 hours.
+**Individual engineering notebook:** [shah3ao_notebook.md](Notebooks/shah3ao_notebook.md). The notebook records 14 weekly entries, work, decisions, blockers and supporting artifacts. The evidence index below connects that record to the repository.
+
+| Period / weeks | Individual contribution | Supporting evidence |
+|---|---|---|
+| Weeks 1–3 | Project formation, team responsibilities, embedded-control requirements and initial ESP32 architecture | [Team Contract](Submission/Team%20Contract.pdf); [Constraints Essay](Submission/Constraints_Essay.md); [Requirements](Submission/Requirements_Document.md) |
+| Weeks 4–5 | ESP32 setup, Arduino firmware development, stimulation state machine and initial DAC reference generation | [D0](Submission/D0_High_Level_Design.md); [D1](Submission/D1_Detailed_Design.md); ESP32 Arduino firmware |
+| Weeks 6–7 | Internal DAC calibration, low-pass filter construction, oscilloscope testing, external DAC selection and TDR1 presentation | TDR1 presentation; internal DAC measurement records; [D2 packet](Submission/ZNERV_Assignment_7_Complete_Submission.pdf) |
+| Weeks 8–10 | External AD5693R DAC programming, I²C communication, oscilloscope setup, implementation planning and safety test development | External DAC firmware; [Tasklist](Submission/Tasklist.md); [Requirements](Submission/Requirements_Document.md); [Test Plan](Submission/Test_Plan.md) |
+| Week 11 | Embedded controller integration planning, device-state reporting, fault handling and frontend communication coordination | [Requirements](Submission/Requirements_Document.md); [Test Plan](Submission/Test_Plan.md) |
+| Week 12 | Sense-resistor measurements, nominal current regulation testing and development of multiple stimulation current settings | [Current control](Code/ZNERV_frontBackCon_Nov30/ZNERV_Integrated/docs/CURRENT_CONTROL_CHANGE.md); [Target definitions](Code/ZNERV_frontBackCon_Nov30/ZNERV_Integrated/src/domain/currentTargets.ts) |
+| Week 13 | ESP32 firmware modifications for six nominal current settings (1.5–4.0 mA), DAC reference calculations and BLE communication development | ESP32 firmware revisions; [Target definitions](Code/ZNERV_frontBackCon_Nov30/ZNERV_Integrated/src/domain/currentTargets.ts) |
+| Week 14 | Final direct-BLE integration, ESP32 device-status reporting, heartbeat monitoring and firmware upload troubleshooting | [BLE gateway](Code/ZNERV_frontBackCon_Nov30/ZNERV_Integrated/src/services/apiGateway.ts); ESP32 firmware; November 30 upload log |
+
+Hardware testing identified significant offset and voltage fluctuations in the ESP32's internal DAC, leading to the selection of an external 16-bit AD5693R DAC. The November 18 bench discussion recorded sense-resistor readings of 248, 239 and 241 mV; with a nominal 100-ohm resistor, these correspond to approximately 2.48, 2.39 and 2.41 mA. These measurements provide limited evidence of current-regulation performance but do not establish accuracy across all six nominal settings or verify physical shutdown. The November 30 firmware compilation succeeded, but uploading encountered an ESP32 boot-mode error. See the individual notebook for the detailed chronology, technical decisions and remaining verification requirements.
+
+### Aarohi Shah — Individual Effort
+
+- **Total hours contributed:** 105 hours
+- **Minimum required effort:** 45 hours
+- **Engineering Notebook:** [Aarohi Shah — Weekly Engineering Notebook](Notebooks/shah3ao_notebook.pdf)
+
+The engineering notebook documents 14 weeks of individual contributions, including ESP32 firmware development, internal and external DAC integration, low-pass filter construction, oscilloscope and circuit testing, stimulation current control, BLE communication, hardware-software integration, technical documentation, and team collaboration. It provides a weekly breakdown of hours, completed tasks, engineering decisions, challenges, and supporting project artifacts.
+
+The total documented contribution of 105 hours exceeds the minimum requirement of 45 hours.
 
 ### 10.6 Fall Advisor Evaluation
 
