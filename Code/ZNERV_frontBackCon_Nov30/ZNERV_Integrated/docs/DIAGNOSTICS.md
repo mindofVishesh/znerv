@@ -1,0 +1,6 @@
+# Diagnostics (simulation only)
+SQLite diagnostics table is additive; existing session, event and command tables remain. Severity is a software classification, not a clinical or electrical risk rating. Device-reported codes come from simulated firmware; host-observed codes describe communication and command observations. UTC timestamps are host observation times.
+
+A background monitor checks gateway freshness every 0.5 s, independently of browser polling; existing gateway freshness threshold is 3 s. Loss marks active records unknown, never confirms shutdown. Transition logging avoids repeated stale/fault records. Malformed message diagnostics are limited to one per five seconds. Command rejection and unknown outcomes are recorded transactionally with the command result. No raw malformed payload is stored.
+
+GET /api/diagnostics supports limit (1–500), severity (info/warning/error), before (exclusive numeric ID). GET /api/diagnostics/capabilities lists unavailable electrical fault detection. Diagnostics page has severity filtering, manual refresh and older-record pagination. No authentication, export, retention, or storage-failure recovery implemented. Use synthetic data only. No new electrical controls or fault injection. Firmware unchanged. No tests executed for this stage.

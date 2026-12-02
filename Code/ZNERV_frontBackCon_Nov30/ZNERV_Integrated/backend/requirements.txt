@@ -1,0 +1,6 @@
+pyserial>=3.5,<4
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+httpx>=0.27,<1
+bleak>=0.22,<4
+pyotp>=2.9,<3
