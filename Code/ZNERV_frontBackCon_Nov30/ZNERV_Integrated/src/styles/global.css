@@ -160,3 +160,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .auth-form input {font:inherit;padding:.75rem;border:1px solid currentColor;border-radius:.35rem;}
 .auth-bar {display:flex;justify-content:flex-end;gap:1rem;padding:.5rem 1rem;}
 .auth-bar button {min-height:44px;}
+
+.history-export { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:16px 0; }
+.history-export p { margin:0; font-size:13px; color:var(--ink-muted); }

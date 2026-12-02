@@ -70,7 +70,7 @@ class BluetoothGateway {
     this.closeTimers();
     this.writeChar=null;this.statusChar=null;this.bleDevice=null;
     this.publish({...INITIAL_DEVICE_STATUS,connection:'not-connected',phase:'unknown',
-      faultMessage:'Bluetooth disconnected. Physical output status cannot be verified.'});
+      faultMessage:'Bluetooth disconnected. Device status unknown.'});
   };
   private closeTimers(){
     if(this.heartbeatTimer!==null)clearInterval(this.heartbeatTimer);
@@ -116,7 +116,7 @@ class BluetoothGateway {
       elapsedSeconds:elapsed,
       sessionId:this.sessionId,
       requestedCurrentMa:active||phase==='completed'||phase==='interrupted' ? CURRENT_TARGETS_MA[idx] : null,
-      faultMessage:code==='E'?'Controller reports ESTOP. Physical output is not independently verified.'
+      faultMessage:code==='E'?'Controller reports ESTOP.'
         :code==='F'?'ESP32 reports a fault. Disconnect bench power and inspect hardware.':null,
     });
   }
@@ -159,12 +159,12 @@ class BluetoothGateway {
     if(this.statusChar)this.statusChar.removeEventListener('characteristicvaluechanged',this.onNotification);
     this.writeChar=null;this.statusChar=null;this.bleDevice=null;
     try{device?.gatt?.disconnect();}catch{/* may already be disconnected */}
-    this.publish({...INITIAL_DEVICE_STATUS,connection:'not-connected',faultMessage:'Bluetooth disconnected. Physical output cannot be inferred.'});
+    this.publish({...INITIAL_DEVICE_STATUS,connection:'not-connected',faultMessage:'Bluetooth disconnected. Device status unknown.'});
   }
   private markStale(){
     if(this.status.connection==='stale')return;
     this.publish({...this.status,connection:'stale',phase:'unknown',ready:false,
-      remainingSeconds:null,faultMessage:'Bluetooth status stale. Physical output status unknown.'});
+      remainingSeconds:null,faultMessage:'Bluetooth status stale. Device status unknown.'});
   }
   private write(command:string):Promise<void>{
     const generation=this.epoch;

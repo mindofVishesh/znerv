@@ -20,7 +20,7 @@ export function phaseLabel(phase: SessionPhase): string {
   const names: Record<SessionPhase,string> = {
     idle:'Ready to begin', 'start-pending':'Start requested', 'safety-check':'Checking readiness', 'ramp-up':'Ramp up',
     active:'In progress · main session', 'ramp-down':'Ramp down', 'stop-pending':'Stop requested',
-    completed:'Session completed', interrupted:'Session interrupted', fault:'Demo fault', unknown:'Status unknown',
+    completed:'Session completed', interrupted:'Session interrupted', fault:'Device fault', unknown:'Status unknown',
   };
   return names[phase];
 }

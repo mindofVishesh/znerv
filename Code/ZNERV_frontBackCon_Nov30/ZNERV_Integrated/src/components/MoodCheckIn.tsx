@@ -25,7 +25,7 @@ export function MoodCheckIn({kind, sessionId}: Props) {
   }
   function submit(event: FormEvent<HTMLFormElement>) { event.preventDefault(); void save(selected || null); }
   return <section className="mood-panel" aria-labelledby={`${id}-title`}>
-    <div><p className="eyebrow">OPTIONAL · DEMO DATA</p><h2 id={`${id}-title`}>{kind === 'before' ? 'Before your session' : 'After your session'}</h2><p>How are you feeling? You can skip this. No health outcome is inferred.</p></div>
+    <div><p className="eyebrow">OPTIONAL CHECK-IN</p><h2 id={`${id}-title`}>{kind === 'before' ? 'Before your session' : 'After your session'}</h2><p>How are you feeling? You can skip this.</p></div>
     <form onSubmit={submit}>
       <fieldset disabled={pending}><legend>Choose one response</legend><div className="mood-choices">
         {CHOICES.map(mood => <label key={mood} className={`mood-option ${selected === mood ? 'mood-selected' : ''}`}><input type="radio" name={`${id}-mood`} value={mood} checked={selected === mood} onChange={() => { setSelected(mood); setSaved(false); }}/><span>{mood}</span></label>)}

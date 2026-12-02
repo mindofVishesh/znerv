@@ -21,5 +21,5 @@ test('commands are refused when unknown, disconnected, or pending', () => {
   assert.equal(canRequestStop('ramp-up',true),true);
   assert.equal(canRequestStop('stop-pending',true),false);
   assert.equal(canRequestStop('active',false),false);
-  assert.equal(phaseLabel('fault'),'Demo fault');
+  assert.equal(phaseLabel('fault'),'Device fault');
 });

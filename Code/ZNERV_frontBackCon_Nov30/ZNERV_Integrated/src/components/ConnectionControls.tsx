@@ -5,7 +5,7 @@ export function ConnectionControls(){
   const connected=['connected','fault','stale'].includes(s.connection);
   return <div className="demo-controls">
     <h3>Bluetooth connection</h3>
-    <p>Direct Web Bluetooth connection to the ESP32 named <strong>ZNERV-BENCH</strong>. No Python server required.</p>
+    <p>Connect to your ZNERV controller over Bluetooth.</p>
     {!connected
       ? <button type="button" className="button button-secondary" onClick={()=>void apiGateway.connect()} disabled={s.connection==='connecting'}>{s.connection==='connecting'?'Connecting…':'Connect Bluetooth'}</button>
       : <button type="button" className="button button-secondary" onClick={()=>apiGateway.disconnect()}>Disconnect Bluetooth</button>}

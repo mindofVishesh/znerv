@@ -1,0 +1,2 @@
+# Interface copy cleanup
+Removed repetitive simulation and verification disclaimers from the session, history, mood and diagnostics screens and associated BLE status messages. Retained requested-current terminology, actual connection/fault/unknown states, truthful legacy record provenance, CSV verification metadata and a concise bench-only safety notice. No firmware, electrical control or connection logic changes. No clinical or electrical validation is implied.

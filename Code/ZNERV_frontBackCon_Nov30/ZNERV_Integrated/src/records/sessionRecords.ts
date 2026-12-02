@@ -14,7 +14,7 @@ export interface SessionRecord {
   reason: string | null;
   beforeMood: MoodChoice | null;
   afterMood: MoodChoice | null;
-  provenance: 'simulated';
+  provenance: 'simulated' | 'device-reported';
   /** Requested simulated target; absent from older demo records. Not measured current. */
   requestedCurrentMa?: CurrentTargetMa | null;
 }
@@ -32,7 +32,7 @@ function validRecord(value: unknown): value is SessionRecord {
     typeof r.observedDurationSeconds === 'number' && Number.isInteger(r.observedDurationSeconds) && r.observedDurationSeconds >= 0 && r.observedDurationSeconds <= SESSION_SECONDS.total &&
     allowedOutcomes.has(r.outcome as RecordOutcome) && (r.reason === null || typeof r.reason === 'string') &&
     (r.beforeMood === null || allowedMoods.has(r.beforeMood as MoodChoice)) &&
-    (r.afterMood === null || allowedMoods.has(r.afterMood as MoodChoice)) && r.provenance === 'simulated' && (r.requestedCurrentMa === undefined || r.requestedCurrentMa === null || isCurrentTargetMa(r.requestedCurrentMa));
+    (r.afterMood === null || allowedMoods.has(r.afterMood as MoodChoice)) && (r.provenance === 'simulated' || r.provenance === 'device-reported') && (r.requestedCurrentMa === undefined || r.requestedCurrentMa === null || isCurrentTargetMa(r.requestedCurrentMa));
 }
 function load(storage?: StoragePort): RecordData {
   if (!storage) return { ...EMPTY, sessions: [] };
@@ -94,7 +94,7 @@ export class SessionRecordStore {
       const record: SessionRecord = {
         id: status.sessionId ?? globalThis.crypto?.randomUUID?.() ?? `demo-${Date.now()}-${Math.random().toString(36).slice(2)}`,
         startedAt, endedAt: null, observedDurationSeconds: 0, outcome: 'in-progress', reason: null,
-        beforeMood: this.data.pendingBeforeMood, afterMood: null, provenance: 'simulated',
+        beforeMood: this.data.pendingBeforeMood, afterMood: null, provenance: status.provenance === 'device-reported' ? 'device-reported' : 'simulated',
         requestedCurrentMa: isCurrentTargetMa(status.requestedCurrentMa) ? status.requestedCurrentMa : null,
       };
       this.lastKnownElapsed = status.elapsedSeconds ?? 0;
@@ -109,9 +109,9 @@ export class SessionRecordStore {
       let outcome: RecordOutcome | null = null;
       let reason: string | null = null;
       if (phase === 'completed') outcome = 'completed';
-      else if (phase === 'interrupted') { outcome = 'stopped-by-user'; reason = 'Stopped by user in simulation.'; }
-      else if (phase === 'fault' || status.connection === 'fault') { outcome = 'fault'; reason = 'Mock fault; physical output status is unknown.'; }
-      else if (phase === 'unknown' || !connected) { outcome = 'unknown'; reason = 'Mock connection lost or reporting unavailable; outcome cannot be confirmed.'; }
+      else if (phase === 'interrupted') { outcome = 'stopped-by-user'; reason = 'User-requested stop reported.'; }
+      else if (phase === 'fault' || status.connection === 'fault') { outcome = 'fault'; reason = status.faultMessage ?? 'Controller reported a fault.'; }
+      else if (phase === 'unknown' || !connected) { outcome = 'unknown'; reason = 'Connection lost or reporting unavailable; outcome cannot be confirmed.'; }
       const observedDurationSeconds = outcome === 'completed' ? SESSION_SECONDS.total : this.lastKnownElapsed;
       if (outcome || observedDurationSeconds !== ongoing.observedDurationSeconds) {
         this.update({ ...this.data, sessions: this.data.sessions.map(r => r.id === ongoing.id ? {

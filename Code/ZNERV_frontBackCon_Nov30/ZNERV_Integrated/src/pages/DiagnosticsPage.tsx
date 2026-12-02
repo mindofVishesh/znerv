@@ -21,7 +21,7 @@ export function DiagnosticsPage() {
     return ()=>controller.abort();
   },[severity,refresh,before]);
   return <main id="main-content" className="page-shell" tabIndex={-1}>
-    <h1>Device diagnostics</h1><p>Simulation and communication observations only. Electrical fault monitoring is unavailable.</p>
+    <h1>Device diagnostics</h1><p>Review device and communication events.</p>
     <div className="diagnostic-controls"><label>Severity <select value={severity} onChange={e=>{setSeverity(e.target.value);setBefore(null);}}><option value="">All</option><option value="info">Information</option><option value="warning">Warning</option><option value="error">Error</option></select></label>
     <button type="button" onClick={()=>{setBefore(null);setRefresh(n=>n+1);}}>Refresh latest</button></div>
     <button type="button" disabled={!page} onClick={()=>{if(!page)return;const url=URL.createObjectURL(new Blob([JSON.stringify(page.items,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='znerv-diagnostics-page.json';a.click();URL.revokeObjectURL(url);}}>Export displayed records (JSON)</button>
