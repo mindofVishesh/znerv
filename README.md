@@ -330,7 +330,7 @@ Beyond embedded programming, I contributed to the backend and hardware-software 
 ## 8. Professional Biographies
 
 - Vishesh Parwani: [existing biography](Submission/Professional%20Bios/Vishesh%20Parwani.md).
-- Aarohi Shah: **ADD LINK — biography.**
+- Aarohi Shah: [existing biography](Submission/Professional%20Bios/Aarohi_Shah_Professional_Biography.md).
 
 <a id="section-9"></a>
 ## 9. Budget
